@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>HAYA | Android・Mac から Windows PC を操作</title>
+  <meta name="description" content="HAYA は Android や Mac から Windows PC に接続するリモートデスクトップです。同じ Google アカウントで自分の PC を探す方法とデータの扱いを紹介します。">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="wordmark" href="./" aria-label="HAYA ホーム"><img src="mark.svg" width="34" height="34" alt="">HAYA</a>
+    <nav aria-label="メイン"><a href="./" aria-current="page">概要</a><a href="privacy.html">プライバシー</a><a href="terms.html">利用規約</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <p class="label" lang="en">HAYA &nbsp; / &nbsp; Remote Desktop</p>
+        <h1>いつものPCを、<br>手元の画面から。</h1>
+        <p>HAYA は、Android スマートフォンやタブレット、Mac から Windows PC の画面を見ながら、マウスやキーボードを操作できるアプリです。</p>
+        <a class="action" href="#pair">PC を追加する手順 <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="devices" aria-hidden="true">
+        <div class="display"><div class="art"></div></div>
+        <div class="tablet"><div class="art"></div></div>
+        <div class="pointer"></div>
+      </div>
+    </section>
+    <section class="pair" id="pair">
+      <h2>Google アカウントで PC を追加</h2>
+      <p>Windows と操作する端末を、互いに通信できる Tailscale ネットワークに接続します。</p>
+      <ol>
+        <li><h3>Windows で共有する</h3><p>HAYA Host で「Google にログイン」を選んで共有を開始します。登録が終わるまで PC のロックを解除しておきます。</p></li>
+        <li><h3>手元の端末で探す</h3><p>Android または Mac の「PC を追加」で「Google でログイン」を選び、Windows と同じアカウントを使います。</p></li>
+        <li><h3>自分の PC を選ぶ</h3><p>PC 名とアドレスを確かめて候補を選びます。登録すると、次回から PC 一覧で選んで接続できます。</p></li>
+      </ol>
+    </section>
+    <section class="note">
+      <h2>Google 連携で使うデータ</h2>
+      <p>Google 連携は任意です。アカウントを識別し、共有中の PC を見つけて登録するために、メールアドレス、Drive のユーザー ID と、Google ドライブの HAYA 専用領域を使います。通常のファイルを読む権限は求めません。</p>
+      <p>映像や操作は接続先とやり取りします。Google 連携を使わず、HAYA Host の接続コードで登録することもできます。</p>
+      <a href="privacy.html">データの保存先と削除方法</a>
+    </section>
+  </main>
+  <footer>
+    <span>HAYA</span>
+    <nav aria-label="関連情報"><a href="privacy.html">プライバシーポリシー</a><a href="terms.html">利用規約</a></nav>
+  </footer>
+</body>
+</html>

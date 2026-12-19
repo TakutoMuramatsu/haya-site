@@ -1,0 +1,109 @@
+* { box-sizing: border-box }
+:root {
+  color-scheme: light dark;
+  --canvas: #eeeff0;
+  --ink: #1d1e20;
+  --sub: #494b4d;
+  --edge: #d2d5d7;
+  --hint: #55585b;
+  --shine: #fff;
+  --shade: #78797a32;
+  --link: #105775;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #1e1f20;
+    --ink: #f0f1f2;
+    --sub: #c1c3c4;
+    --edge: #3b3c3e;
+    --hint: #b1b3b6;
+    --shine: #323436;
+    --shade: #0006;
+    --link: #91d4f1;
+  }
+}
+body {
+  margin: auto;
+  width: min(1080px, 88%);
+  font: 1rem/1.95 system-ui, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  background: var(--canvas);
+  color: var(--sub);
+  overflow-wrap: anywhere;
+}
+a { color: var(--link); text-underline-offset: .25em }
+a:hover { text-decoration-thickness: 2px }
+a:focus-visible { outline: 3px solid var(--link); outline-offset: 4px }
+header, footer, nav, .wordmark { display: flex; align-items: center; flex-wrap: wrap }
+header, footer { justify-content: space-between; padding: 24px 0; gap: 12px 24px }
+header { border-bottom: 1px solid var(--edge) }
+nav { gap: 6px clamp(14px, 3vw, 32px) }
+nav a { padding: 5px 0; color: var(--sub); text-decoration: none; font-size: .89rem }
+nav a:hover, nav [aria-current] { text-decoration: underline; text-underline-offset: .4em }
+.wordmark, footer span { color: var(--ink); font-weight: 800; letter-spacing: .12em }
+.wordmark { gap: 10px; font-size: 1.25rem; line-height: 1; text-decoration: none }
+footer { border-top: 1px solid var(--edge); margin: 68px auto 10px }
+h1, h2, h3, strong { color: var(--ink) }
+h1, h2, h3 { line-height: 1.45; text-wrap: balance; line-break: strict }
+h1 { font-size: clamp(2rem, 4.75vw, 3.55rem); margin: .3em 0 .45em; letter-spacing: -.03em }
+h2 { font-size: clamp(1.3rem, 3vw, 1.85rem); margin: 0 0 .7em }
+h3 { margin: .6em 0; font-size: 1.13rem }
+p { margin: 0 0 .9em }
+.label, .date { font-size: .85rem; color: var(--hint) }
+.label { font: 700 .76rem/1.7 system-ui, sans-serif; letter-spacing: .15em; text-transform: uppercase }
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; align-items: center; padding: clamp(44px, 7vw, 86px) 0 }
+.action {
+  display: inline-flex; align-items: center; gap: 22px;
+  margin-top: 14px; padding: 12px 23px; border-radius: 40px;
+  background: var(--ink); color: var(--canvas); text-decoration: none;
+  font-size: .95rem; font-weight: 650;
+  box-shadow: -5px -6px 12px var(--shine), 5px 6px 14px var(--shade);
+}
+.action:hover { text-decoration: underline }
+.devices { position: relative; aspect-ratio: 1.35; isolation: isolate }
+.display, .tablet {
+  position: absolute; padding: 1.8%; border-radius: 6% / 9%;
+  background: var(--canvas); border: 1px solid var(--shine);
+  box-shadow: -9px -8px 26px var(--shine), 11px 14px 28px var(--shade);
+}
+.display { top: 5%; right: 1%; width: 90%; aspect-ratio: 1.58 }
+.tablet { left: 0; bottom: 5%; width: 49%; aspect-ratio: 1.38; border-radius: 9% / 12% }
+.art {
+  width: 100%; height: 100%; border-radius: 4% / 6%;
+  background:
+    radial-gradient(ellipse 88% 55% at 63% 112%, #0e334c 37%, transparent 38%),
+    radial-gradient(ellipse 96% 78% at 103% 116%, #32728a 68%, transparent 69%),
+    radial-gradient(ellipse 95% 51% at 0% 98%, #3c8491 57%, transparent 58%),
+    radial-gradient(ellipse 75% 71% at -4% 106%, #82bbae 76%, transparent 77%),
+    radial-gradient(circle at 65% 36%, #fff4cf 0 8%, transparent 8.5%),
+    linear-gradient(155deg, #8ec6cc 0%, #d3e6df 45%, #f7cc9f 90%);
+}
+.tablet .art { border-radius: 6% / 9% }
+.pointer { position: absolute; top: 37%; left: 63%; width: 8%; aspect-ratio: .85; background: #fff; clip-path: polygon(0 0,100% 54%,61% 60%,85% 89%,66% 100%,42% 70%,17% 97%) }
+.pointer::after { content: ""; position: absolute; inset: 9% 13% 10% 8%; background: #202227; clip-path: inherit }
+.pair { padding: 52px 0; border-top: 1px solid var(--edge) }
+.pair ol { margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5%; list-style: none; counter-reset: step }
+.pair li::before { counter-increment: step; content: counter(step, decimal-leading-zero); font-weight: 700; color: var(--link); font-variant-numeric: tabular-nums }
+.pair li p { margin: 0; font-size: .96rem }
+.note { padding: clamp(25px, 4.5vw, 48px); border-radius: 26px; box-shadow: inset 4px 5px 12px var(--shade), inset -5px -6px 12px var(--shine) }
+.note p { max-width: 52em }
+.document { max-width: 748px; margin: clamp(42px, 7vw, 84px) auto 0 }
+.document h1 { font-size: clamp(1.65rem, 4.6vw, 2.65rem) }
+.document h2 { font-size: 1.32rem; margin-top: 2em }
+.date { margin-bottom: 2.4em }
+.document li { margin-bottom: .9em }
+.document ol, .document ul { padding-left: 1.5em }
+.back { display: inline-block; margin-top: 32px }
+code { font-size: .96em; color: var(--ink) }
+@media (max-width: 760px) {
+  header, footer { padding: 18px 0 }
+  .hero, .pair ol { grid-template-columns: 1fr; gap: 24px }
+  .devices { width: min(95%, 400px); margin: 10px auto 0 }
+  .pair { padding: 36px 0 }
+  .pair h3 { margin: .25em 0 }
+  footer { margin-top: 40px }
+}
+@media (max-width: 480px) {
+  body { width: 89% }
+  nav a { font-size: .82rem }
+  h1 { font-size: clamp(1.8rem, 9.5vw, 2.35rem) }
+}
